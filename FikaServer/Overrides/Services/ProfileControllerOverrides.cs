@@ -1,5 +1,7 @@
 using FikaServer.Helpers;
+using FikaServer.Models.Enums;
 using FikaServer.Models.Fika.Config;
+using FikaServer.Services;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Reflection.Patching;
 using SPTarkov.Server.Core.Controllers;
@@ -87,5 +89,47 @@ public sealed class GetFriendsOverride : AbstractPatch
 
         __result = friends;
         return false;
+    }
+}
+
+[Injectable]
+public sealed class GetProfileStatusOverride : AbstractPatch
+{
+    private static MatchService _matchService = default!;
+
+    public GetProfileStatusOverride(MatchService matchService)
+    {
+        _matchService = matchService;
+    }
+
+    protected override MethodBase GetTargetMethod()
+    {
+        return typeof(ProfileController).GetMethod(nameof(ProfileController.GetProfileStatus))!;
+    }
+
+    [PatchPostfix]
+    public static void Postfix(MongoId sessionId, GetProfileStatusResponseData __result)
+    {
+        var matchId = _matchService.GetReconnectMatchId(sessionId);
+        var match = matchId == null ? null : _matchService.GetMatch(matchId.Value);
+        if (match == null || __result.Profiles == null)
+        {
+            return;
+        }
+
+        // Players join with their PMC id, so the match side decides whether the scav or the PMC goes back in
+        var scavRaid = match.Side == EFikaSide.Savage;
+        foreach (var status in __result.Profiles)
+        {
+            if ((status.ProfileId == sessionId.ToString()) == scavRaid)
+            {
+                continue;
+            }
+
+            // The client opens its reconnect screen for a busy profile and reads the raid from sid and location
+            status.Status = "Busy";
+            status.Sid = matchId.ToString();
+            status.Location = match.RaidConfig.Location;
+        }
     }
 }

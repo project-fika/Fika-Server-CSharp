@@ -144,6 +144,30 @@ public class MatchService(ISptLogger<MatchService> logger, LocationLifecycleServ
     }
 
     /// <summary>
+    /// Get the running match a player can reconnect to
+    /// </summary>
+    /// <param name="playerId">PMC profile id the player joined the match with</param>
+    /// <returns>Id of the match, or null when the player has no raid to return to</returns>
+    public MongoId? GetReconnectMatchId(MongoId playerId)
+    {
+        foreach ((var matchId, var match) in Matches)
+        {
+            // A host that is gone has no raid left to return to
+            if (matchId == playerId || match.Status != EFikaMatchStatus.IN_GAME)
+            {
+                continue;
+            }
+
+            if (match.Players.TryGetValue(playerId, out var player) && !player.IsDead && !player.IsSpectator && !player.IsTransiting)
+            {
+                return matchId;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>
     /// Creates a new match with the specified configuration and associates it with the given session.
     /// </summary>
     /// <remarks>If a match with the same server ID already exists, it is deleted before creating the new
@@ -314,9 +338,10 @@ public class MatchService(ISptLogger<MatchService> logger, LocationLifecycleServ
     {
         if (Matches.TryGetValue(matchId, out var match))
         {
+            // A player rejoining after losing the connection is still in the match and keeps that entry
             if (!match.Players.TryAdd(playerId, data))
             {
-                logger.Error($"Could not add player ({playerId}) to match {matchId}, they were most likely already in it");
+                logger.Debug($"Player ({playerId}) is already in match {matchId}");
             }
         }
         else

@@ -3,6 +3,7 @@ using SPTarkov.DI.Annotations;
 using SPTarkov.Reflection.Patching;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Match;
+using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Services.InRaid;
 using System.Reflection;
 using InsuranceService = FikaServer.Services.InsuranceService;
@@ -43,6 +44,8 @@ public sealed class EndLocalRaidOverride : AbstractPatch
 
         if (player != null)
         {
+            // The player stays in this match for the next map, which must not read as a raid to reconnect to
+            player.IsTransiting = request.Results?.Result == ExitStatus.TRANSIT;
             _insuranceService.OnEndLocalRaidRequest(sessionId, _insuranceService.GetMatchId(sessionId), request);
 
             // If the player is not a spectator, continue running EndLocalRaid

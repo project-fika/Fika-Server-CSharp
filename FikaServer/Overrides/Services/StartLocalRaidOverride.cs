@@ -79,6 +79,10 @@ public sealed class StartLocalRaidOverride : AbstractPatch
         {
             // player is in a Fika match, use match location loot and regen if transit
             var match = _matchService.GetMatch(matchId);
+            if (match != null && match.Players.TryGetValue(sessionId, out var player))
+            {
+                player.IsTransiting = false;
+            }
 
             if (matchId == sessionId)
             {
