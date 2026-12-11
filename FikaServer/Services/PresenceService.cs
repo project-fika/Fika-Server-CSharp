@@ -34,17 +34,22 @@ public class PresenceService(SaveServer saveServer, TimeUtil timeUtil, ISptLogge
 
     public void AddPlayerPresence(MongoId sessionID)
     {
-        var profile = saveServer.GetProfile(sessionID);
+        if (_onlinePlayers.ContainsKey(sessionID))
+        {
+            return;
+        }
 
-        if (profile == null)
+        // A new account connects before its character exists, so it has no nickname or level yet
+        var pmcInfo = saveServer.GetProfile(sessionID)?.CharacterData?.PmcData?.Info;
+        if (pmcInfo == null)
         {
             return;
         }
 
         FikaPlayerPresence data = new()
         {
-            Nickname = profile.CharacterData.PmcData.Info.Nickname,
-            Level = profile.CharacterData.PmcData.Info.Level ?? 0,
+            Nickname = pmcInfo.Nickname,
+            Level = pmcInfo.Level ?? 0,
             Activity = EFikaPlayerPresences.IN_MENU,
             ActivityStartedTimestamp = timeUtil.GetTimeStamp()
         };
@@ -61,12 +66,16 @@ public class PresenceService(SaveServer saveServer, TimeUtil timeUtil, ISptLogge
             return;
         }
 
-        var profile = saveServer.GetProfile(sessionID);
+        var pmcInfo = saveServer.GetProfile(sessionID)?.CharacterData?.PmcData?.Info;
+        if (pmcInfo == null)
+        {
+            return;
+        }
 
         _onlinePlayers.TryUpdate(sessionID, new FikaPlayerPresence
         {
-            Nickname = profile.CharacterData.PmcData.Info.Nickname,
-            Level = profile.CharacterData.PmcData.Info.Level ?? 0,
+            Nickname = pmcInfo.Nickname,
+            Level = pmcInfo.Level ?? 0,
             Activity = NewPresence.Activity,
             ActivityStartedTimestamp = timeUtil.GetTimeStamp(),
             RaidInformation = NewPresence.RaidInformation

@@ -23,6 +23,8 @@ public class PresenceCallbacks(HttpResponseUtil httpResponseUtil, PresenceServic
     /// </summary>
     public ValueTask<string> HandleSetPresence(string url, FikaSetPresence info, MongoId sessionID)
     {
+        // Players who connected before creating their character were skipped when they connected
+        fikaPresenceService.AddPlayerPresence(sessionID);
         fikaPresenceService.UpdatePlayerPresence(sessionID, info);
 
         return new ValueTask<string>(httpResponseUtil.NullResponse());
@@ -33,6 +35,7 @@ public class PresenceCallbacks(HttpResponseUtil httpResponseUtil, PresenceServic
     /// </summary>
     public ValueTask<string> HandleSetGetPresence(string url, FikaSetPresence info, MongoId sessionID)
     {
+        fikaPresenceService.AddPlayerPresence(sessionID);
         fikaPresenceService.UpdatePlayerPresence(sessionID, info);
 
         return new ValueTask<string>(httpResponseUtil.NoBody(fikaPresenceService.AllPlayersPresence));
