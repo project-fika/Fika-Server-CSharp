@@ -17,11 +17,11 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="SPTushonka.Common" Version="5.0.0-pre.202609141239" />
-		<PackageReference Include="SPTushonka.DI" Version="5.0.0-pre.202609141239" />
-		<PackageReference Include="SPTushonka.Reflection" Version="5.0.0-pre.202609141239" />
-		<PackageReference Include="SPTushonka.Server.Core" Version="5.0.0-pre.202609141239" />
-		<PackageReference Include="SPTushonka.Server.Web" Version="5.0.0-pre.202609141239" />
+		<PackageReference Include="SPTushonka.Common" Version="5.0.0-pre.202612101901" />
+		<PackageReference Include="SPTushonka.DI" Version="5.0.0-pre.202612101901" />
+		<PackageReference Include="SPTushonka.Reflection" Version="5.0.0-pre.202612101901" />
+		<PackageReference Include="SPTushonka.Server.Core" Version="5.0.0-pre.202612101901" />
+		<PackageReference Include="SPTushonka.Server.Web" Version="5.0.0-pre.202612101901" />
 	</ItemGroup>
 
 	<ItemGroup>

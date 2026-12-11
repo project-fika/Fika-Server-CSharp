@@ -10,58 +10,58 @@
       },
       "SPTushonka.Common": {
         "type": "Direct",
-        "requested": "[5.0.0-pre.202609141239, )",
-        "resolved": "5.0.0-pre.202609141239",
-        "contentHash": "NM6Kc0PXx/dcFx3Y18L69NH+yEwcFNRmLB9sUi2zR1r5QenhAPNJHQaumh1CHigz5H7ZAPih/1fkcdJQQauKKQ==",
+        "requested": "[5.0.0-pre.202612101901, )",
+        "resolved": "5.0.0-pre.202612101901",
+        "contentHash": "sLw5FEu+e7tn7YohLVDGQAortHPEbE+GF0GIQOfDSmfN1U1xW/No2eYNEW7jKklf3Z85kRptdzCv8sDkJBx0JQ==",
         "dependencies": {
           "SemanticVersioning": "3.0.0",
           "Spectre.Console": "0.57.2",
-          "Spectre.Console.Cli": "0.55.0",
+          "Spectre.Console.Cli": "0.57.2",
           "ZLinq": "1.5.6",
           "ZLogger": "2.5.10"
         }
       },
       "SPTushonka.DI": {
         "type": "Direct",
-        "requested": "[5.0.0-pre.202609141239, )",
-        "resolved": "5.0.0-pre.202609141239",
-        "contentHash": "bdsgG/eEU/nlMRJL1RsAJMXXpfHkB/gQmp5/oREJ16kIyOFy+7vO2xjZw02zIUI4T2MfrRFlYjKJ4tDarplx2w==",
+        "requested": "[5.0.0-pre.202612101901, )",
+        "resolved": "5.0.0-pre.202612101901",
+        "contentHash": "56KvuORQ4Zh8xBQEOi2W8Rcl8YvKAVGkckAm6QXsoMIcAn86uDvGQ8SgSO8x66cZ2IMs9cAVnK7pN4e3OC3EbA==",
         "dependencies": {
           "JetBrains.Annotations": "2026.2.0"
         }
       },
       "SPTushonka.Reflection": {
         "type": "Direct",
-        "requested": "[5.0.0-pre.202609141239, )",
-        "resolved": "5.0.0-pre.202609141239",
-        "contentHash": "5tPFwszDlhGtwfTkWNGyzNatQFKTwpHRLtc/5HztbHf9lXMGTm20pn8ir2g0+E9V8sU4Ewwio9BaeiS2ra/6hA==",
+        "requested": "[5.0.0-pre.202612101901, )",
+        "resolved": "5.0.0-pre.202612101901",
+        "contentHash": "kWwvNs3WOvOVlGJDEr1fSfpAQdXzTpSk/9OV1sXsKMQVGT0bnIr7xm7qTOgkRTzAS+hmWK+6DAVloY3wHcnN4g==",
         "dependencies": {
           "HarmonyX": "2.16.1",
           "JetBrains.Annotations": "2026.2.0",
-          "SPTushonka.DI": "5.0.0-pre.202609141239"
+          "SPTushonka.DI": "5.0.0-pre.202612101901"
         }
       },
       "SPTushonka.Server.Core": {
         "type": "Direct",
-        "requested": "[5.0.0-pre.202609141239, )",
-        "resolved": "5.0.0-pre.202609141239",
-        "contentHash": "WvzGIluNo6qpoi/gGhW6e2xI8FX2c4UH9pMM7nl8zS0IZAOfQaQroCcHrEl/Eh92p+mcCBe0kabLdHPVOp9EHA==",
+        "requested": "[5.0.0-pre.202612101901, )",
+        "resolved": "5.0.0-pre.202612101901",
+        "contentHash": "EBe1GwOMMeRS1P8mazCx5f/xt2XzStbH/jDddOJj3+IyjuuByuwCeaHjG05TQ0+D7OzQTfLDREw/Tvl3fyCXXA==",
         "dependencies": {
-          "FastCloner": "3.5.5",
-          "SPTushonka.Common": "5.0.0-pre.202609141239",
-          "SPTushonka.DI": "5.0.0-pre.202609141239",
-          "System.IO.Hashing": "10.0.9"
+          "FastCloner": "3.5.6",
+          "SPTushonka.Common": "5.0.0-pre.202612101901",
+          "SPTushonka.DI": "5.0.0-pre.202612101901",
+          "System.IO.Hashing": "10.0.13"
         }
       },
       "SPTushonka.Server.Web": {
         "type": "Direct",
-        "requested": "[5.0.0-pre.202609141239, )",
-        "resolved": "5.0.0-pre.202609141239",
-        "contentHash": "ErSN/65ym6z05SZ/0vWMgWnGW6nzAgti/7Aj5nh4Ln7pteSfQtIRIHRIiQhifLgRbX/OWYMoNQi6X33Y5MmgRw==",
+        "requested": "[5.0.0-pre.202612101901, )",
+        "resolved": "5.0.0-pre.202612101901",
+        "contentHash": "9WqfBGC5xkG0Q3PWJXZPjbd0x+ATf4dzG0Lo8vrCx0zDmhxR9t81J8kP3q0/nsPd5fMY7Jo+HV8NioFWmTiYzg==",
         "dependencies": {
           "Argon2Sharp": "4.0.1",
-          "MudBlazor": "9.7.0",
-          "SPTushonka.Server.Core": "5.0.0-pre.202609141239"
+          "MudBlazor": "9.11.0",
+          "SPTushonka.Server.Core": "5.0.0-pre.202612101901"
         }
       },
       "Argon2Sharp": {
@@ -71,8 +71,8 @@
       },
       "FastCloner": {
         "type": "Transitive",
-        "resolved": "3.5.5",
-        "contentHash": "q553fGj+/MiKS/LoaAinN9CCeKE6tKCUuCWck38vRB7odTurhlssiSKHWbskPBiEhSnXXWewLAGoqoTaieKMGw=="
+        "resolved": "3.5.6",
+        "contentHash": "wevZap3CHlLnnJJv9NYQR2KgSUaBekqGV0RQiaq90xOiVySUyss15YPP2Nb2pYXrw6pja2Z39z8el4RrjljE+A=="
       },
       "HarmonyX": {
         "type": "Transitive",
@@ -140,8 +140,8 @@
       },
       "MudBlazor": {
         "type": "Transitive",
-        "resolved": "9.7.0",
-        "contentHash": "uWOgNn9B556J/TL8KFoSqpA3YD2heqOpK5etcofwlj1RiEX1IDy0NmwYE9urlTUQ8zProEK5GqwTBnoObFPN3g=="
+        "resolved": "9.11.0",
+        "contentHash": "hboxF5cQuMYjB0w6+tScmNt0ACuoCu35TGPsCmCq8OeQgvtPtzQ1s9auAOrINj/J6I/ZyBB1rmUzrcMKj14RFA=="
       },
       "Spectre.Console": {
         "type": "Transitive",
@@ -158,16 +158,16 @@
       },
       "Spectre.Console.Cli": {
         "type": "Transitive",
-        "resolved": "0.55.0",
-        "contentHash": "cFJTB1te4eaAICd4Zp+8T/kiRn1ikQxgGqmoNarb1qoQ/7LzHAvVQ62x5U9GW3E0QI7sZLcXIIoq4CpqgTx42Q==",
+        "resolved": "0.57.2",
+        "contentHash": "EAiwpJXAAvhyyzH6hljVo7z19ahG7WM+zViKEHtUagyPymYfJrsainXDOHzUakBHj6VYEpuaqPAShgqvs1N9aQ==",
         "dependencies": {
-          "Spectre.Console": "0.55.0"
+          "Spectre.Console": "0.57.2"
         }
       },
       "System.IO.Hashing": {
         "type": "Transitive",
-        "resolved": "10.0.9",
-        "contentHash": "vixglGnKEexAJDeIRhyayZYzxyrgK1K9GU3K/zRZVwDbaDcMkSqj4WDHoVmQMNfsdUtLALfNSJw6mBIpdxie4A=="
+        "resolved": "10.0.13",
+        "contentHash": "ZlcywyQ7FJmgOV2nctdfOEPGS0kRK8T2CdOoPr6F4HPYpmjSo6GQfj3yTyOzNO6B+2U84/JKSPkJJMWqLmVsMw=="
       },
       "Utf8StringInterpolation": {
         "type": "Transitive",
