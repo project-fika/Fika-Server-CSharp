@@ -73,6 +73,11 @@ public class FikaPreLoad(ISptLogger<FikaPreLoad> logger, IEnumerable<IRuntimePat
         httpConfig.Port = config.Http.Port;
         httpConfig.BackendIp = config.Http.BackendIp;
         httpConfig.BackendPort = config.Http.BackendPort;
+
+        if (!fikaServerConfig.Server.LauncherListAllProfiles)
+        {
+            coreConfig.Features.HideLauncherProfiles = true;
+        }
     }
 
     private void BlacklistSpecialProfiles()
