@@ -61,6 +61,9 @@ public sealed record FikaConfigClient
     [JsonPropertyName("fastLoad")]
     public bool FastLoad { get; set; }
 
+    [JsonPropertyName("syncBattlePassDocumentSpawns")]
+    public bool SyncBattlePassDocumentSpawns { get; set; }
+
     [JsonPropertyName("reviveConfig")]
     public FikaReviveConfig ReviveConfig { get; set; } = new();
 }
