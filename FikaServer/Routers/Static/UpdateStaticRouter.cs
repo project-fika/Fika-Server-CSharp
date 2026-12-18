@@ -7,7 +7,7 @@ using SPTarkov.Server.Core.Utils;
 
 namespace FikaServer.Routers.Static;
 
-[Injectable]
+[Injectable(TypePriority = OnLoadOrder.Routers)]
 public class UpdateStaticRouter(UpdateCallbacks fikaUpdateCallbacks, JsonUtil jsonUtil) : StaticRouter(jsonUtil, [
         new RouteAction<FikaUpdatePingRequestData>(
             "/fika/update/ping",

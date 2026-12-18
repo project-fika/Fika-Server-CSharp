@@ -6,7 +6,7 @@ using SPTarkov.Server.Core.Utils;
 
 namespace FikaServer.Routers.Static;
 
-[Injectable]
+[Injectable(TypePriority = OnLoadOrder.Routers)]
 public class NotificationStaticRouter(NotificationCallbacks fikaNotificationCallbacks, JsonUtil jsonUtil) : StaticRouter(jsonUtil, [
         new RouteAction<PushNotification>(
             "/fika/notification/push",

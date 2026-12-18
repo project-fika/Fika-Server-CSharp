@@ -11,7 +11,7 @@ using SPTarkov.Server.Core.Utils;
 
 namespace FikaServer.Routers.Static;
 
-[Injectable]
+[Injectable(TypePriority = OnLoadOrder.Routers)]
 public class RaidStaticRouter(RaidCallbacks fikaRaidCallbacks, JsonUtil jsonUtil) : StaticRouter(jsonUtil, [
         new RouteAction<FikaRaidCreateRequestData>(
             "/fika/raid/create",

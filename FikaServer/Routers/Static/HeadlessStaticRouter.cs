@@ -6,7 +6,7 @@ using SPTarkov.Server.Core.Utils;
 
 namespace FikaServer.Routers.Static;
 
-[Injectable]
+[Injectable(TypePriority = OnLoadOrder.Routers)]
 public class HeadlessStaticRouter(HeadlessCallbacks fikaHeadlessCallbacks, JsonUtil jsonUtil) : StaticRouter(jsonUtil, [
         new RouteAction<EmptyRequestData>(
             "/fika/headless/get",

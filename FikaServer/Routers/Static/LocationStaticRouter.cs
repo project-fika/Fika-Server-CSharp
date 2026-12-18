@@ -6,7 +6,7 @@ using SPTarkov.Server.Core.Utils;
 
 namespace FikaServer.Routers.Static;
 
-[Injectable]
+[Injectable(TypePriority = OnLoadOrder.Routers)]
 public class LocationStaticRouter(LocationCallbacks locationCallbacks, JsonUtil jsonUtil) : StaticRouter(jsonUtil, [
         new RouteAction<GetRaidConfigurationRequestData>(
             "/fika/location/raids",

@@ -7,7 +7,7 @@ using SPTarkov.Server.Core.Utils;
 
 namespace FikaServer.Routers.Static;
 
-[Injectable]
+[Injectable(TypePriority = OnLoadOrder.Routers)]
 public class AdminStaticRouter(AdminCallbacks adminCallbacks, JsonUtil jsonUtil) : StaticRouter(jsonUtil, [
         new RouteAction<AdminSetSettingsRequest>(
             "/fika/admin/set",
