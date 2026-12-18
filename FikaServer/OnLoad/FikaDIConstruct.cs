@@ -1,5 +1,6 @@
 using FikaServer.Models.Fika.Config;
 using SPTarkov.Server.Core.DI;
+using SPTarkov.Server.Core.Models.Spt.Config;
 using System.Reflection;
 using System.Security.Cryptography;
 
@@ -31,8 +32,30 @@ public sealed class FikaDIConstruct : IOnDIConstruct
         config.Server.ShowDevProfile = true;
 #endif
 
+        AddTrustedProxies(serviceCollection, config.Server.SPT.Http.TrustedProxies);
+
         serviceCollection.AddSingleton(paths);
         serviceCollection.AddSingleton(config);
+    }
+
+    // The server reads the proxies before any OnLoad runs, so ApplySPTConfig is too late for them
+    private static void AddTrustedProxies(IServiceCollection serviceCollection, List<string> trustedProxies)
+    {
+        foreach (var service in serviceCollection)
+        {
+            if (service.ServiceType != typeof(HttpConfig) || service.ImplementationInstance is not HttpConfig httpConfig)
+            {
+                continue;
+            }
+
+            foreach (var proxy in trustedProxies)
+            {
+                if (!httpConfig.TrustedProxies.Contains(proxy))
+                {
+                    httpConfig.TrustedProxies.Add(proxy);
+                }
+            }
+        }
     }
 
     private static void EnforceReviveValues(FikaServerConfig config)

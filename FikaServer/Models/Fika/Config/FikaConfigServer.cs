@@ -64,6 +64,9 @@ public record FikaSPTHttpServerConfig
 
     [JsonPropertyName("backendPort")]
     public int BackendPort { get; set; } = 6969;
+
+    [JsonPropertyName("trustedProxies")]
+    public List<string> TrustedProxies { get; set; } = [];
 }
 
 public record FikaWebhookConfig
