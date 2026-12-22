@@ -28,12 +28,11 @@ public class LocaleService(FileUtil fileUtil, FikaPaths fikaPaths, LocaleTable l
         {
             lazyLoadedValue.AddTransformer(localeData =>
             {
-                if (localeData is null)
+                // Fika ships no file for some languages the client has, such as in, th and vi
+                if (localeData is null || !_globalLocales.TryGetValue(locale, out var fikaLocales))
                 {
                     return localeData;
                 }
-
-                var fikaLocales = _globalLocales[locale];
 
                 foreach (var fikaLocale in fikaLocales)
                 {
