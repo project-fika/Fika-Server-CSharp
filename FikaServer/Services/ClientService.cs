@@ -12,7 +12,7 @@ namespace FikaServer.Services;
 public class ClientService(ISptLogger<ClientService> logger, SaveServer saveServer,
     ClientModHashesService fikaClientModHashesService, FikaServerConfig fikaServerConfig)
 {
-    private readonly List<string> _requiredMods = ["com.fika.core", "com.SPT.custom", "com.SPT.singleplayer", "com.SPT.core", "com.SPT.debugging"];
+    private readonly List<string> _requiredMods = ["com.fika.core", "com.sptushonka.custom", "com.sptushonka.singleplayer", "com.sptushonka.core", "com.sptushonka.debugging"];
     private readonly List<string> _allowedMods = ["com.bepis.bepinex.configurationmanager", "com.fika.headless"];
     private bool _hasRequiredOrOptionalMods;
 
