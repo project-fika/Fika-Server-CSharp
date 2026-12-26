@@ -51,13 +51,27 @@ public class HeadlessService(ISptLogger<HeadlessService> logger,
             return null;
         }
 
-        headlessClientInfo.StartRaid(requesterSessionID);
-
         StartHeadlessRaid startHeadlessRequest = new(info);
         var data = jsonUtil.Serialize(startHeadlessRequest)
             ?? throw new NullReferenceException("StartHeadlessRaid:: Data was null after serializing");
-        await webSocket.SendAsync(Encoding.UTF8.GetBytes(data),
-            WebSocketMessageType.Text, true, CancellationToken.None);
+
+        if (!headlessClientInfo.TryStartRaid(requesterSessionID))
+        {
+            logger.LogWithColor($"HeadlessSessionID '{headlessSessionID}' was already requested", Color.Yellow);
+            return null;
+        }
+
+        try
+        {
+            await webSocket.SendAsync(Encoding.UTF8.GetBytes(data),
+                WebSocketMessageType.Text, true, CancellationToken.None);
+        }
+        catch (Exception ex)
+        {
+            logger.Error($"Could not send the raid to HeadlessSessionID '{headlessSessionID}': {ex.Message}", ex);
+            headlessClientInfo.Reset();
+            return null;
+        }
 
         return headlessSessionID;
     }

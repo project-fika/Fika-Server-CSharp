@@ -1,5 +1,4 @@
-﻿using FikaServer.Models.Enums;
-using FikaServer.Models.Fika.Config;
+﻿using FikaServer.Models.Fika.Config;
 using FikaServer.Models.Fika.Headless;
 using FikaServer.Services.Headless;
 using SPTarkov.Common.Models.Logging;
@@ -46,7 +45,7 @@ public class HeadlessHelper(FikaServerConfig fikaServerConfig, SaveServer saveSe
     {
         if (headlessService.HeadlessClients.TryGetValue(headlessSessionID, out var headlessClientInfo))
         {
-            return headlessClientInfo.State is EHeadlessStatus.READY;
+            return headlessClientInfo.IsAvailable;
         }
 
         return false;
@@ -106,7 +105,7 @@ public class HeadlessHelper(FikaServerConfig fikaServerConfig, SaveServer saveSe
     public HeadlessAvailableClients[] GetAvailableHeadlessClients()
     {
         List<string> availableClients = [.. HeadlessClients
-            .Where(x => x.Value.State == EHeadlessStatus.READY)
+            .Where(x => x.Value.IsAvailable)
             .Select(x => x.Key)];
 
         List<HeadlessAvailableClients> result = [];

@@ -41,14 +41,56 @@ public record HeadlessClientInfo
     /// </summary>
     public int Level { get; set; }
 
+    private readonly Lock _requestLock = new();
+    private DateTime _reservedUntil = DateTime.MinValue;
+
     /// <summary>
-    /// Sets the info of the client after starting a raid
+    /// If a raid can be requested. The state stays READY until the raid has loaded, so an accepted request reserves the client
+    /// </summary>
+    public bool IsAvailable
+    {
+        get
+        {
+            return State is EHeadlessStatus.READY && DateTime.UtcNow > _reservedUntil;
+        }
+    }
+
+    /// <summary>
+    /// Sets the info of the client after starting a raid and reserves it, unless someone else was faster
     /// </summary>
     /// <param name="requestId">The id who requested the raid</param>
-    public void StartRaid(string requestId)
+    /// <returns>Returns true if the raid can be started, returns false if the client isn't available.</returns>
+    public bool TryStartRaid(string requestId)
     {
-        RequesterSessionID = requestId;
-        HasNotifiedRequester = false;
+        lock (_requestLock)
+        {
+            if (!IsAvailable)
+            {
+                return false;
+            }
+
+            RequesterSessionID = requestId;
+            HasNotifiedRequester = false;
+            ReserveForMatch();
+            return true;
+        }
+    }
+
+    /// <summary>
+    /// Reserves the client until its match should have been created, so it doesn't stay reserved if it can't start the raid. <br/>
+    /// It can take a minute to get back to the menu from the last raid
+    /// </summary>
+    public void ReserveForMatch()
+    {
+        _reservedUntil = DateTime.UtcNow.AddMinutes(2);
+    }
+
+    /// <summary>
+    /// Reserves the client until <see cref="Reset"/>
+    /// </summary>
+    public void ReserveForRaid()
+    {
+        _reservedUntil = DateTime.MaxValue;
     }
 
     /// <summary>
@@ -60,5 +102,6 @@ public record HeadlessClientInfo
         Players.Clear();
         RequesterSessionID = null;
         HasNotifiedRequester = null;
+        _reservedUntil = DateTime.MinValue;
     }
 }

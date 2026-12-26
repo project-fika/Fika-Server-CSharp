@@ -40,6 +40,12 @@ public class RaidController(MatchService matchService, HeadlessHelper headlessHe
             hostUsername = headlessHelper.GetHeadlessNickname(request.ServerId);
         }
 
+        if (headlessService.HeadlessClients.TryGetValue(request.ServerId, out var headlessClientInfo))
+        {
+            // Generating the loot takes a while
+            headlessClientInfo.ReserveForMatch();
+        }
+
         var requesterName = headlessHelper.GetRequesterUsername(request.ServerId)
             ?? hostUsername;
 
@@ -54,9 +60,22 @@ public class RaidController(MatchService matchService, HeadlessHelper headlessHe
 
         await webhookService.SendWebhookMessage($"{requesterName} has started a {request.Side} raid on {request.Settings!.Location!.ToLower().ToFikaLocation()}.");
 
+        var success = await matchService.CreateMatch(request, sessionId);
+        if (headlessClientInfo != null)
+        {
+            if (success)
+            {
+                headlessClientInfo.ReserveForRaid();
+            }
+            else
+            {
+                headlessClientInfo.Reset();
+            }
+        }
+
         return new FikaRaidCreateResponse
         {
-            Success = await matchService.CreateMatch(request, sessionId)
+            Success = success
         };
     }
 
@@ -173,6 +192,16 @@ public class RaidController(MatchService matchService, HeadlessHelper headlessHe
         }
 
         var headlessClientId = await headlessService.StartHeadlessRaid(info.HeadlessSessionID, sessionID, info);
+
+        if (headlessClientId == null)
+        {
+            // Without an error the player waits for a raid that never starts
+            return new StartHeadlessResponse
+            {
+                MatchId = null,
+                Error = "This headless client is not available."
+            };
+        }
 
         logger.Info($"Sent WS FikaHeadlessStartRaid to {headlessClientId}");
 
