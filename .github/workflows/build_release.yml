@@ -13,6 +13,10 @@ on:
         options: 
         - Release
         - Debug
+      eft_version:
+        description: 'EFT Version'
+        required: false
+        default: "EFT 1.3.5.48982"
       release_notes:
         description: 'Release Notes (optional)'
         required: false
@@ -54,7 +58,9 @@ jobs:
         with:
           tag_name: "v${{ inputs.release_version }}"
           name: "Fika Server Release ${{ inputs.release_version }}"
-          body: ${{ inputs.release_notes }}
+          body: |
+            # Compatible with ${{ inputs.eft_version }}
+            ${{ inputs.release_notes }}
           draft: true
           target_commitish: ${{ github.sha }}
           files: |
