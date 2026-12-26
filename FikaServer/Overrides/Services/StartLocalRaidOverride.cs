@@ -73,7 +73,7 @@ public sealed class StartLocalRaidOverride : AbstractPatch
         if (string.IsNullOrEmpty(matchId))
         {
             // player isn't in a Fika match, generate new loot
-            location = _locationLifeCycleService.GenerateLocationAndLoot(sessionId, request!.Location!, request!.ShouldSkipLootGeneration ?? true);
+            location = _locationLifeCycleService.GenerateLocationAndLoot(sessionId, request!.Location!, !request!.ShouldSkipLootGeneration ?? true);
         }
         else
         {
@@ -95,7 +95,7 @@ public sealed class StartLocalRaidOverride : AbstractPatch
                 match!.Raids++;
                 if (match.Raids > 1)
                 {
-                    match.LocationData = _locationLifeCycleService.GenerateLocationAndLoot(sessionId, request!.Location!, request!.ShouldSkipLootGeneration ?? true);
+                    match.LocationData = _locationLifeCycleService.GenerateLocationAndLoot(sessionId, request!.Location!, !request!.ShouldSkipLootGeneration ?? true);
                 }
             }
 
