@@ -49,6 +49,11 @@ public class SendItemController(ISptLogger<SendItemController> logger, EventOutp
             return httpResponseUtil.AppendErrorToOutput(output, "Item not found in inventory");
         }
 
+        foreach (var item in itemsToSend.Where(item => item.SlotId == "hideout"))
+        {
+            item.SlotId = "main";
+        }
+
         if (fikaServerConfig.Server.SentItemsLoseFIR)
         {
             foreach (var item in itemsToSend)
